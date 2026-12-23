@@ -14,7 +14,9 @@ For the current builds `Status` is not `Valid`, because Windows does not trust t
 
 ## macOS
 
-The macOS app has an ad-hoc signature only. It is not signed with an Apple Developer ID and not notarized by Apple, so macOS refuses it on the first start until you allow it: try to open it once, then choose "Open Anyway" under System Settings > Privacy & Security. Check the `.dmg` by its SHA256 below.
+In a release, the macOS app and its `.dmg` are signed with an Apple Developer ID certificate and notarized by Apple, so macOS opens them like any other downloaded app. The Developer ID belongs to the person who runs the project for Take Two Partners, LLC, so the signature shows that person's name and not the company's; a later version may be signed by Take Two Partners, LLC.
+
+A prerelease can have an ad-hoc signature only. macOS refuses such a build on the first start until you allow it: try to open it once, then choose "Open Anyway" under System Settings > Privacy & Security. Such a build is still checked by its SHA256 below.
 
 To see how an app is signed, run in Terminal:
 
@@ -33,7 +35,8 @@ The `.deb` is not signed. Check it by its SHA256 below.
 
 - Windows builds are made by the project owner on their own computer from the private source.
 - Linux and macOS builds are made from the same source on the owner's own computers or by a build agent in the owner's own cloud workspace. A build agent has no signing keys: its macOS builds are ad-hoc signed.
-- The owner approves each release and the files are then put on the [Releases page](https://github.com/ai4coo/EliteIntelBridge/releases).
+- For a release, the macOS app from that build is signed with the owner's Developer ID, notarized and stapled on the owner's own Mac, and packed there into the `.dmg` that is published. The certificate and the notary sign-in stay in that Mac's keychain. The SHA256 published with the release is that of this signed `.dmg`.
+- The owner approves each release before its files are put on the [Releases page](https://github.com/ai4coo/EliteIntelBridge/releases).
 - Signing keys and passwords stay on the owner's build computers and are never stored in a repository.
 
 ## Checking a download

@@ -43,7 +43,7 @@ The `.msi` is built with the WiX Toolset (https://wixtoolset.org). The setup dia
 
 ## All crates
 
-Every crate used to make the Windows, Linux and macOS builds of Elite Intel Bridge 0.1.17-beta (208 entries). Some are used only while the program is compiled.
+Every crate used to make the Windows, Linux and macOS builds of Elite Intel Bridge 0.2.0 (208 entries). Some are used only while the program is compiled.
 
 | Crate | Version | License | Used for | Repository |
 |---|---|---|---|---|

@@ -8,7 +8,9 @@ EliteIntel sends each request to the bridge on your own PC (at `127.0.0.1`, whic
 
 ## What it stores on your computer
 
-Its settings and its log, in `%APPDATA%\EliteIntelBridge` (on Linux `~/.config/EliteIntelBridge`, on macOS `~/Library/Application Support/EliteIntelBridge`). The log (`bridge.log`) stays on your PC. "Detailed log" is on when the app is first installed. While it is on, the log holds the prompts EliteIntel sent and the replies it received, which can include what you said to EliteIntel in the game. Untick "Detailed log" in the window to stop that, and delete the folder to remove the settings and the log. The bridge never stores your sign-in for any AI tool; each tool keeps its own.
+Its settings and its log, in `%APPDATA%\EliteIntelBridge` (on Linux `~/.config/EliteIntelBridge`, on macOS `~/Library/Application Support/EliteIntelBridge`). The log (`bridge.log`) stays on your PC. "Detailed log" is on when the app is first installed. While it is on, the log holds the prompts EliteIntel sent and the replies it received, which can include what you said to EliteIntel in the game. Untick "Detailed log" in the window to stop that, and delete the folder to remove the settings and the log. On Linux and macOS the folder and its files can be read only by your own user account.
+
+While a request is being answered, parts of it are also in temporary documents in the `work` folder there (the system text for Claude Code and Codex, the whole prompt for Grok, and Codex's reply), which the bridge removes when the AI tool has ended. On Linux and macOS that also happens when the bridge is stopped with Ctrl+C, by `kill`, or by its terminal being closed. When the bridge is ended the hard way in that moment (a crash, a power cut, `kill -9`), such documents stay. A later start of the bridge removes them with its first request when they are more than an hour old, and on Linux and macOS already when the copy of the bridge that wrote them is gone. The bridge never stores your sign-in for any AI tool; each tool keeps its own.
 
 ## What the AI tools store
 
